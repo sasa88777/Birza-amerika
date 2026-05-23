@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Crypto Exchange | Christodollar, Bitcoin, Solana, Ethereum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #eef2ff;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #FFD966, #F4A261, #E76F51);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #9ca3cf;
+            border-bottom: 1px dashed #2a345a;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Grid */
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Card style */
+        .asset-card {
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            border: 1px solid rgba(72, 187, 255, 0.2);
+            padding: 1.6rem 1.5rem 1.8rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .asset-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(244, 162, 97, 0.6);
+            background: rgba(22, 32, 55, 0.85);
+        }
+
+        .asset-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .asset-icon {
+            font-size: 2.6rem;
+        }
+
+        .asset-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .asset-price {
+            background: #0f1422;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-left: 4px solid #F4A261;
+        }
+
+        .price-label {
+            color: #8d99c6;
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #FFE8C5;
+        }
+
+        .price-value small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #b9c3e6;
+        }
+
+        .stock-badge {
+            font-size: 0.85rem;
+            background: #1e2a3e;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            color: #bcd0ff;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #2b3b6e, #1f2a4e);
+            border: none;
+            padding: 0.9rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f0f3ff;
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 180, 100, 0.3);
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(95deg, #3e5290, #2a3860);
+            border-color: #F4A261;
+            transform: scale(0.98);
+        }
+
+        /* Special Christodollar badge */
+        .special-christo {
+            border: 1px solid #FFB347;
+            background: rgba(30, 28, 45, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-christo::before {
+            content: "✨ HOLY ASSET ✨";
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #e09d32;
+            color: #0a0718;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 0.2rem 2rem;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+            box-shadow: 0 1px 3px black;
+        }
+
+        /* Contact panel */
+        .contact-section {
+            background: rgba(10, 16, 29, 0.9);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-top: 1rem;
+            text-align: center;
+            border: 1px solid #2a3a60;
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .contact-details {
+            background: #0b0f1c;
+            border-radius: 1.8rem;
+            padding: 1.2rem;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #141c2c;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .contact-item span:first-child {
+            font-size: 1.5rem;
+        }
+
+        .phone-number {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #F4D03F;
+        }
+
+        .telegram-link {
+            color: #5dade2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .telegram-link:hover {
+            color: #86c6ff;
+            text-decoration: underline;
+        }
+
+        .copy-hint {
+            font-size: 0.8rem;
+            color: #7c8ab3;
+            margin-top: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #111827;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            border: 1px solid #f4a261;
+            box-shadow: 0 25px 40px black;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-asset-name {
+            font-weight: bold;
+            color: #F4A261;
+        }
+
+        .modal-price {
+            font-size: 1.4rem;
+            margin: 1rem 0;
+            background: #1f2937;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.7rem 1.4rem;
+            border-radius: 2rem;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .confirm-btn {
+            background: #2c6e2c;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #4a3b2c;
+            color: white;
+        }
+
+        .info-message {
+            font-size: 0.85rem;
+            background: #2d2f42;
+            border-radius: 1rem;
+            padding: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .asset-name {
+                font-size: 1.4rem;
+            }
+            .price-value {
+                font-size: 1.3rem;
+            }
+            .contact-item {
+                font-size: 0.9rem;
+                padding: 0.4rem 1rem;
+            }
+            .phone-number {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>⚡ Holy Crypto Exchange ⚡</h1>
+        <p>Buy & trade next-gen digital assets | Instant settlements</p>
+    </div>
+
+    <div class="assets-grid" id="assetsGrid"></div>
+
+    <!-- Contact block: phone and telegram (exactly as required) -->
+    <div class="contact-section">
+        <div class="contact-title">
+            📞 Purchase & Support Desk
+        </div>
+        <div class="contact-details">
+            <div class="contact-item">
+                <span>📱</span>
+                <span class="phone-number" id="phoneNumber">8 960 947 15 79</span>
+                <button id="copyPhoneBtn" style="background: none; border: none; color: #f4a261; cursor: pointer; font-size: 1rem;" title="Copy number">📋</button>
+            </div>
+            <div class="contact-item">
+                <span>✈️</span>
+                <a href="https://t.me/+7-960-947-15-79" target="_blank" class="telegram-link" id="telegramLink">@crypto_support_bot</a>
+                <span style="font-size: 0.8rem;">(Telegram)</span>
+            </div>
+        </div>
+        <div class="copy-hint">
+            ✅ Click "Buy" on any asset, then contact us via phone or Telegram to finalize the transaction.
+        </div>
+    </div>
+    <footer>
+        ⚡ Fixed prices for current session. All trades follow exchange regulations. ⚡
+    </footer>
+</div>
+
+<!-- Purchase Modal -->
+<div id="purchaseModal" class="modal">
+    <div class="modal-content">
+        <h3>🛒 Complete Your Purchase</h3>
+        <p>You selected: <span id="modalAssetName" class="modal-asset-name"></span></p>
+        <div class="modal-price" id="modalAssetPrice"></div>
+        <p>To finalize your order, reach out to us:</p>
+        <div style="background:#1e293b; border-radius: 1rem; padding: 0.6rem; margin: 0.5rem 0;">
+            📞 <strong>8 960 947 15 79</strong>  |  ✈️ <strong>Telegram: @crypto_support_bot</strong>
+        </div>
+        <div class="info-message">
+            💡 After payment confirmation, the assets will be sent to your wallet address.
+        </div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel-btn" id="closeModalBtn">Close</button>
+            <button class="modal-btn confirm-btn" id="openContactExternal">📲 Contact now</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Asset data (prices in RUB -> but since it's for international/US audience, we keep RUB price but add approximate USD note, but assignment requires price 1000 RUB per Christodollar)
+    // We'll show both RUB & approximate USD for clarity, while main price is RUB 1000 per piece.
+    const assetsData = [
+        {
+            id: "christodollar",
+            name: "Christodollar",
+            symbol: "CHD",
+            priceRUB: 1000,
+            pricePerUnit: "1 piece",
+            icon: "🕊️✝️",
+            description: "Sacred digital token",
+            special: true
+        },
+        {
+            id: "bitcoin",
+            name: "Bitcoin",
+            symbol: "BTC",
+            priceRUB: 6250000,
+            pricePerUnit: "1 BTC",
+            icon: "₿",
+            description: "Digital gold, store of value"
+        },
+        {
+            id: "solana",
+            name: "Solana",
+            symbol: "SOL",
+            priceRUB: 7800,
+            pricePerUnit: "1 SOL",
+            icon: "◎",
+            description: "High-speed blockchain"
+        },
+        {
+            id: "ethereum",
+            name: "Ethereum",
+            symbol: "ETH",
+            priceRUB: 245000,
+            pricePerUnit: "1 ETH",
+            icon: "⟠",
+            description: "Smart contract pioneer"
+        }
+    ];
+
+    function formatPriceRub(price) {
+        return price.toLocaleString('en-US') + ' RUB';
+    }
+
+    // Optional: small USD hint (approximate)
+    function getUsdHint(rub) {
+        const rate = 0.011; // rough RUB/USD ~ 1 RUB = 0.011 USD (example rate)
+        const usd = (rub * rate).toFixed(2);
+        return `≈ $${usd} USD`;
+    }
+
+    function renderAssets() {
+        const grid = document.getElementById('assetsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        assetsData.forEach(asset => {
+            const card = document.createElement('div');
+            card.className = 'asset-card';
+            if (asset.special) {
+                card.classList.add('special-christo');
+            }
+
+            let stockInfo = '';
+            if (asset.id === 'christodollar') {
+                stockInfo = `<div class="stock-badge">⭐ In stock | 1 piece = ${formatPriceRub(asset.priceRUB)}</div>`;
+            } else {
+                stockInfo = `<div class="stock-badge">💰 Market price: ${asset.pricePerUnit}</div>`;
+            }
+
+            const usdHint = getUsdHint(asset.priceRUB);
+            const priceBlock = `
+                <div class="asset-price">
+                    <span class="price-label">Price (${asset.id === 'christodollar' ? 'per piece' : asset.pricePerUnit}):</span>
+                    <span class="price-value">${formatPriceRub(asset.priceRUB)} <small>RUB</small><span style="font-size:0.75rem; margin-left:6px;">${usdHint}</span></span>
+                </div>
+            `;
+
+            card.innerHTML = `
+                <div class="asset-header">
+                    <div class="asset-icon">${asset.icon}</div>
+                    <div class="asset-name">${asset.name} <span style="font-size: 0.9rem; color:#bfa98a;">${asset.symbol}</span></div>
+                </div>
+                ${stockInfo}
+                ${priceBlock}
+                <button class="buy-btn" data-asset-id="${asset.id}">
+                    💸 Buy ${asset.name} <span style="font-size: 0.9rem;">→</span>
+                </button>
+                <div style="font-size:0.7rem; margin-top:0.7rem; opacity:0.7; text-align:center;">${asset.description}</div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Add buy handlers
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const assetId = btn.getAttribute('data-asset-id');
+                const selected = assetsData.find(a => a.id === assetId);
+                if (selected) openPurchaseModal(selected);
+            });
+        });
+    }
+
+    const modal = document.getElementById('purchaseModal');
+    const modalAssetNameSpan = document.getElementById('modalAssetName');
+    const modalAssetPriceDiv = document.getElementById('modalAssetPrice');
+
+    function openPurchaseModal(asset) {
+        let displayName = `${asset.name} (${asset.symbol})`;
+        if (asset.id === 'christodollar') displayName = `Christodollar (1 piece)`;
+        modalAssetNameSpan.innerText = displayName;
+
+        let priceText = '';
+        if (asset.id === 'christodollar') {
+            priceText = `Price: ${formatPriceRub(asset.priceRUB)} per piece · ${getUsdHint(asset.priceRUB)}`;
+        } else {
+            priceText = `Price: ${formatPriceRub(asset.priceRUB)} per ${asset.pricePerUnit} · ${getUsdHint(asset.priceRUB)}`;
+        }
+        modalAssetPriceDiv.innerText = priceText;
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+
+    function showToast(message) {
+        let toast = document.getElementById('dynamicToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'dynamicToast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '25px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#1f2a3e';
+            toast.style.color = '#f0dbb2';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontSize = '0.9rem';
+            toast.style.fontWeight = 'bold';
+            toast.style.zIndex = '1200';
+            toast.style.border = '1px solid #f4a261';
+            toast.style.boxShadow = '0 8px 20px black';
+            toast.style.backdropFilter = 'blur(8px)';
+            toast.style.whiteSpace = 'nowrap';
+            document.body.appendChild(toast);
+        }
+        toast.innerText = message;
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 500);
+        }, 2500);
+    }
+
+    function openContactActions() {
+        const contactSection = document.querySelector('.contact-section');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            contactSection.style.transition = 'box-shadow 0.2s';
+            contactSection.style.boxShadow = '0 0 0 3px #F4A261';
+            setTimeout(() => {
+                contactSection.style.boxShadow = '';
+            }, 1000);
+        }
+        // Copy phone number to clipboard
+        const rawPhone = "89609471579";
+        navigator.clipboard.writeText(rawPhone).then(() => {
+            showToast("Phone number copied: +7 960 947 15 79");
+        }).catch(() => {
+            showToast("Tap the phone number to copy manually");
+        });
+        closeModal();
+    }
+
+    function setupCopyPhone() {
+        const copyBtn = document.getElementById('copyPhoneBtn');
+        const phoneSpan = document.getElementById('phoneNumber');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const rawPhone = "89609471579";
+                navigator.clipboard.writeText(rawPhone).then(() => {
+                    showToast("✓ Number +7 960 947 15 79 copied to clipboard");
+                }).catch(() => {
+                    showToast("Select and copy the number manually");
+                });
+            });
+        }
+        if (phoneSpan) {
+            phoneSpan.style.cursor = 'pointer';
+            phoneSpan.addEventListener('click', () => {
+                navigator.clipboard.writeText("89609471579");
+                showToast("Phone number copied: 8 960 947 15 79");
+            });
+        }
+    }
+
+    function setupTelegram() {
+        const tgLink = document.getElementById('telegramLink');
+        if (tgLink) {
+            tgLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("✈️ Contact us on Telegram: @crypto_support_bot or via phone +7 960 947 15 79");
+                navigator.clipboard.writeText("@crypto_support_bot").catch(()=>{});
+                window.open('https://t.me/crypto_support_bot', '_blank');
+            });
+        }
+    }
+
+    function bindModalControls() {
+        const closeBtn = document.getElementById('closeModalBtn');
+        const contactBtn = document.getElementById('openContactExternal');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (contactBtn) contactBtn.addEventListener('click', openContactActions);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+
+    function init() {
+        renderAssets();
+        setupCopyPhone();
+        setupTelegram();
+        bindModalControls();
+    }
+
+    init();
+</script>
+</body>
+</html>
